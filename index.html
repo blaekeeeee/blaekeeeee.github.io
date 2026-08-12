@@ -1,0 +1,1846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="hello, my name is blake. I enjoy gaming (fortnite, minecraft) and enjoy watching anime (jjk, dandandan, etc.) and im always up to talk!">
+  <meta property="og:title" content="@blaeeke">
+  <meta property="og:description" content="hello, my name is blake. I enjoy gaming (fortnite, minecraft) and enjoy watching anime (jjk, dandandan, etc.) and im always up to talk!">
+  <meta property="og:image" content="https://og.guns.lol/api/og?username=blaeeke">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>@blaeeke | guns.lol</title>
+
+  <link rel="preconnect" href="https://r2.guns.lol">
+  <link rel="preconnect" href="https://api.lanyard.rest">
+  <link rel="preconnect" href="https://cdn.discordapp.com">
+  <link rel="stylesheet" href="https://assets.guns.lol/fonts/X6XYTKIVDUW7GZTZPZNN4EUM5KH54KHF.css">
+  <link rel="icon" type="image/png" sizes="32x32" href="https://assets.guns.lol/favicon/favicon-32x32.png">
+
+  <script>document.documentElement.classList.add("js");</script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --text: #fff;
+      --text-soft: rgba(255, 255, 255, 0.7);
+      --text-dimmer: rgba(255, 255, 255, 0.5);
+      --glass: rgba(27, 27, 27, 0.5);
+      --glass-border: 2px solid rgba(27, 27, 27, 0.45);
+      --presence: rgba(255, 255, 255, 0.07);
+      --presence-border: 2px solid rgba(255, 255, 255, 0.05);
+      --badge: rgba(255, 255, 255, 0.08);
+      --badge-border: 2px solid rgba(255, 255, 255, 0.04);
+      --radius: 20px;
+      --max-width: 40rem;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+      margin: 0;
+    }
+
+    html.js:not(.entered),
+    html.js:not(.entered) body {
+      overflow: hidden;
+    }
+
+    body,
+    button,
+    input {
+      font-family: "Satoshi", Arial, sans-serif;
+    }
+
+    body {
+      min-width: 280px;
+      overflow-x: hidden;
+      background: #080808;
+      color: var(--text);
+    }
+
+    button,
+    a,
+    input {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button {
+      color: inherit;
+    }
+
+    ::selection {
+      background: #fff;
+      color: #080808;
+    }
+
+    .sr-only {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      padding: 0 !important;
+      margin: -1px !important;
+      overflow: hidden !important;
+      clip: rect(0, 0, 0, 0) !important;
+      white-space: nowrap !important;
+      border: 0 !important;
+    }
+
+    [data-tooltip] {
+      position: relative;
+    }
+
+    [data-tooltip]::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      z-index: 10000;
+      bottom: calc(100% + 8px);
+      left: 50%;
+      width: max-content;
+      max-width: 260px;
+      padding: 0.3rem 0.7rem;
+      border: 2px solid rgba(26, 26, 26, 0.2);
+      border-radius: 15px;
+      background: rgba(20, 20, 20, 0.39);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      color: #fafafa;
+      font-size: 0.9rem;
+      font-weight: 400;
+      line-height: 1.3;
+      text-align: center;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-50%, 6px) scale(0.94);
+      transform-origin: 50% 100%;
+      transition: opacity 0.13s ease, transform 0.21s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    [data-tooltip]:hover::after,
+    [data-tooltip]:focus-visible::after {
+      opacity: 1;
+      transform: translate(-50%, 0) scale(1);
+    }
+
+    .background,
+    .tv-overlay,
+    .base-color {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .base-color {
+      z-index: -3;
+      background: #080808;
+    }
+
+    .background {
+      z-index: -2;
+      background-image: url("https://r2.guns.lol/9a374882-f731-4708-a6be-ebd1339049ef.webp");
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+    }
+
+    .tv-overlay {
+      z-index: -1;
+      opacity: 1;
+      background: transparent url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAQAAADYv8WvAAAAEklEQVR42mNg2Mzgz8Dgz+APAAi4AaFM4nHsAAAAAElFTkSuQmCC") repeat 0 0;
+    }
+
+    .enter-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: none;
+      width: 100%;
+      height: 100%;
+      padding: 0 10px;
+      border: 0;
+      background: rgba(0, 0, 0, 0.775);
+      -webkit-backdrop-filter: blur(15px);
+      backdrop-filter: blur(15px);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: opacity 0.75s ease;
+      user-select: none;
+    }
+
+    .js .enter-screen {
+      display: flex;
+    }
+
+    .enter-screen.is-leaving {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .enter-text {
+      color: #fafafa;
+      font-size: 30px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .page-shell {
+      position: relative;
+      z-index: 0;
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+      padding: 50px 15px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .page-shell:focus {
+      outline: none;
+    }
+
+    .card-stack {
+      display: flex;
+      width: 100%;
+      max-width: var(--max-width);
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .glass-card {
+      width: 100%;
+      border-radius: var(--radius);
+      border: 0;
+      background: var(--glass);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+    }
+
+    .profile-card {
+      position: relative;
+      padding: 35px 15px;
+    }
+
+    .profile-information {
+      display: flex;
+      width: 100%;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .profile-avatar-wrap {
+      position: relative;
+      display: flex;
+      width: 118px;
+      height: 118px;
+      flex: 0 0 118px;
+    }
+
+    .profile-avatar {
+      width: 118px;
+      height: 118px;
+      border: 2px solid rgba(27, 27, 27, 0.4);
+      border-radius: 50%;
+      object-fit: cover;
+      user-select: none;
+    }
+
+    .profile-decoration {
+      position: absolute;
+      z-index: 2;
+      top: -7%;
+      left: -8%;
+      width: 116%;
+      height: auto;
+      pointer-events: none;
+      object-fit: contain;
+    }
+
+    .identity {
+      display: flex;
+      width: 100%;
+      max-width: 27rem;
+      margin-top: 7px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .username-wrap {
+      position: relative;
+      display: inline-flex;
+      min-height: 53px;
+      max-width: 100%;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 0 16.5px #fff);
+    }
+
+    #username-canvas {
+      display: block;
+      max-width: 100%;
+    }
+
+    .bio {
+      margin: 5px 0 0;
+      color: var(--text);
+      font-size: 19px;
+      font-weight: 570;
+      line-height: 1.18;
+    }
+
+    .location {
+      display: flex;
+      margin-top: 20px;
+      align-items: center;
+      gap: 5px;
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 450;
+    }
+
+    .location svg {
+      width: 1em;
+      height: 1em;
+      filter: drop-shadow(0 0 5px var(--text));
+    }
+
+    .presence-wrap {
+      display: flex;
+      width: 100%;
+      max-width: 28rem;
+      justify-content: center;
+    }
+
+    .presence-card {
+      display: flex;
+      width: auto;
+      min-width: 220px;
+      max-width: 100%;
+      margin-top: 20px;
+      overflow: hidden;
+      border: var(--presence-border);
+      border-radius: 25px;
+      background: var(--presence);
+      align-items: stretch;
+      justify-content: center;
+      text-overflow: ellipsis;
+      transition: opacity 0.2s ease;
+    }
+
+    .presence-card.is-stale {
+      opacity: 0.88;
+    }
+
+    .presence-inner {
+      position: relative;
+      display: flex;
+      min-width: 0;
+      padding: 10px;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 10px;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .discord-avatar-shell {
+      position: relative;
+      display: flex;
+      width: 74px;
+      height: 74px;
+      flex: 0 0 74px;
+    }
+
+    .discord-avatar {
+      width: 74px;
+      height: 74px;
+      border: 2px solid rgba(27, 27, 27, 0.15);
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .discord-decoration {
+      position: absolute;
+      z-index: 2;
+      inset: -8px;
+      width: 90px;
+      height: 90px;
+      pointer-events: none;
+      object-fit: contain;
+    }
+
+    .status-dot {
+      position: absolute;
+      z-index: 3;
+      right: 4px;
+      bottom: 4px;
+      width: 17px;
+      height: 17px;
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+    }
+
+    .status-dot[data-status="online"] { background-image: url("https://assets.guns.lol/online.png"); }
+    .status-dot[data-status="idle"] { background-image: url("https://assets.guns.lol/idle.png"); }
+    .status-dot[data-status="dnd"] { background-image: url("https://assets.guns.lol/dnd.png"); }
+    .status-dot[data-status="offline"] { background-image: url("https://assets.guns.lol/offline.png"); }
+
+    .discord-activity {
+      display: flex;
+      width: 100%;
+      min-width: 0;
+      gap: 12px;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .discord-user {
+      display: flex;
+      min-width: 0;
+      flex: 1 1 auto;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .discord-name-row {
+      display: flex;
+      min-width: 0;
+      align-items: center;
+    }
+
+    .discord-name {
+      overflow: hidden;
+      color: var(--text);
+      font-size: 18.5px;
+      font-weight: 550;
+      text-overflow: ellipsis;
+    }
+
+    .guild-tag {
+      display: inline-flex;
+      margin-left: 6px;
+      padding: 1px 4px;
+      border: var(--badge-border);
+      border-radius: 8px;
+      background: var(--badge);
+      align-items: center;
+      gap: 6px;
+    }
+
+    .guild-tag img {
+      width: 16px;
+      height: 16px;
+      object-fit: cover;
+    }
+
+    .guild-tag span {
+      color: var(--text);
+      font-size: 12px;
+    }
+
+    .discord-badges {
+      display: flex;
+      margin-left: 6px;
+      flex: 0 0 auto;
+    }
+
+    .discord-badge {
+      display: flex;
+    }
+
+    .discord-badge img {
+      width: 22px;
+      height: 22px;
+      object-fit: contain;
+      user-select: none;
+    }
+
+    .activity-text {
+      min-width: 0;
+      overflow: hidden;
+      color: var(--text-soft);
+      font-size: 13.5px;
+      font-weight: 400;
+      line-height: 1.25;
+      text-overflow: ellipsis;
+    }
+
+    .activity-text strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .activity-secondary[hidden],
+    .activity-art[hidden],
+    .guild-tag[hidden],
+    .discord-decoration[hidden],
+    .profile-decoration[hidden] {
+      display: none;
+    }
+
+    .custom-emoji {
+      width: 18px;
+      height: 18px;
+      margin-right: 4px;
+      vertical-align: -4px;
+      object-fit: contain;
+    }
+
+    .activity-art {
+      display: flex;
+      flex: 0 0 auto;
+      align-items: center;
+    }
+
+    .activity-art img {
+      width: 70px;
+      height: 70px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+
+    .socials {
+      display: flex;
+      width: 100%;
+      margin-top: 30px;
+      margin-bottom: 7px;
+      padding: 0 15px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      row-gap: 11px;
+    }
+
+    .social-link {
+      display: flex;
+      color: var(--brand);
+      text-decoration: none;
+      outline: none;
+    }
+
+    .social-link svg {
+      width: 35px;
+      height: 35px;
+      filter: drop-shadow(var(--brand) 1px 0 7px);
+      transition: transform 0.3s ease;
+    }
+
+    .social-link:hover svg,
+    .social-link:focus-visible svg {
+      transform: scale(1.1);
+    }
+
+    .social-link:focus-visible {
+      border-radius: 7px;
+      outline: 2px solid rgba(255, 255, 255, 0.85);
+      outline-offset: 4px;
+    }
+
+    .spotify { --brand: #1ed760; }
+    .tiktok { --brand: #f7f7f7; }
+    .roblox { --brand: #97a6b4; }
+    .youtube { --brand: #f00; }
+    .namemc { --brand: #080808; }
+    .instagram { --brand: #d62976; }
+
+    .namemc svg {
+      border-radius: 5px;
+    }
+
+    .audio-card {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      min-height: 95px;
+      padding: 15px;
+      align-items: center;
+      gap: 13px;
+      overflow: hidden;
+    }
+
+    .audio-cover {
+      width: 65px;
+      height: 65px;
+      min-width: 65px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+
+    .audio-body {
+      display: flex;
+      width: 100%;
+      min-width: 0;
+      margin-bottom: -6px;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .audio-title {
+      margin: 0;
+      overflow: hidden;
+      color: var(--text);
+      font-size: 17px;
+      font-weight: 500;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .audio-controls {
+      display: flex;
+      width: 100%;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .progress-wrap {
+      display: flex;
+      width: 100%;
+      min-width: 0;
+      flex: 1 1 auto;
+      align-items: center;
+      justify-content: space-between;
+      gap: 9px;
+    }
+
+    .audio-time {
+      min-width: 35px;
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 16.5px;
+      font-weight: 400;
+      text-align: center;
+    }
+
+    .range {
+      width: 100%;
+      min-width: 0;
+      height: 18px;
+      margin: 0;
+      border: 0;
+      appearance: none;
+      -webkit-appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .range::-webkit-slider-runnable-track {
+      height: 2px;
+      border-radius: 15px;
+      background: linear-gradient(to right, #fff 0 var(--value, 0%), rgba(255, 255, 255, 0.3) var(--value, 0%) 100%);
+    }
+
+    .range::-moz-range-track {
+      height: 2px;
+      border: 0;
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .range::-moz-range-progress {
+      height: 2px;
+      border-radius: 15px;
+      background: #fff;
+    }
+
+    .range::-webkit-slider-thumb {
+      width: 8px;
+      height: 8px;
+      margin-top: -3px;
+      border: 0;
+      border-radius: 50%;
+      appearance: none;
+      -webkit-appearance: none;
+      background: #fff;
+      opacity: 0;
+      transition: opacity 0.12s ease;
+    }
+
+    .range::-moz-range-thumb {
+      width: 8px;
+      height: 8px;
+      border: 0;
+      border-radius: 50%;
+      background: #fff;
+      opacity: 0;
+      transition: opacity 0.12s ease;
+    }
+
+    .range:hover::-webkit-slider-thumb,
+    .range:focus-visible::-webkit-slider-thumb,
+    .range:hover::-moz-range-thumb,
+    .range:focus-visible::-moz-range-thumb {
+      opacity: 1;
+    }
+
+    .range:focus-visible {
+      border-radius: 999px;
+      outline: 2px solid rgba(255, 255, 255, 0.7);
+      outline-offset: 2px;
+    }
+
+    .track-buttons {
+      display: flex;
+      flex: 0 0 auto;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .track-button {
+      display: flex;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .track-button svg {
+      width: 26px;
+      height: 26px;
+      color: rgba(255, 255, 255, 0.5);
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .track-button.main svg {
+      width: 34px;
+      height: 34px;
+      color: #fff;
+    }
+
+    .track-button:hover svg,
+    .track-button:focus-visible svg {
+      color: #fff;
+      transform: scale(1.06);
+    }
+
+    .track-button:focus-visible {
+      border-radius: 50%;
+      outline: 2px solid rgba(255, 255, 255, 0.75);
+      outline-offset: 1px;
+    }
+
+    .pause-icon,
+    .is-playing .play-icon {
+      display: none;
+    }
+
+    .is-playing .pause-icon {
+      display: block;
+    }
+
+    .volume-control {
+      position: fixed;
+      z-index: 5;
+      top: 15px;
+      left: 15px;
+      display: flex;
+      width: 32px;
+      height: 32px;
+      padding: 12px;
+      box-sizing: content-box;
+      overflow: hidden;
+      border: var(--glass-border);
+      border-radius: 15px;
+      background: var(--glass);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      align-items: center;
+      justify-content: flex-start;
+      gap: 15px;
+      opacity: 1;
+      transition: width 0.35s ease, opacity 0.35s ease;
+    }
+
+    .volume-control:hover,
+    .volume-control:focus-within {
+      width: 160px;
+    }
+
+    .volume-toggle {
+      display: flex;
+      width: 32px;
+      height: 32px;
+      min-width: 32px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.25s ease;
+    }
+
+    .volume-toggle:active {
+      transform: translateY(4px);
+    }
+
+    .volume-toggle:focus-visible {
+      border-radius: 7px;
+      outline: 2px solid #fff;
+      outline-offset: 2px;
+    }
+
+    .volume-toggle svg {
+      width: 29px;
+      height: 29px;
+      color: #fff;
+    }
+
+    .muted-icon,
+    .is-muted .unmuted-icon {
+      display: none;
+    }
+
+    .is-muted .muted-icon {
+      display: block;
+    }
+
+    .volume-range {
+      width: 113px;
+      min-width: 113px;
+    }
+
+    .profile-views {
+      position: absolute;
+      z-index: 4;
+      bottom: 12px;
+      left: 15px;
+      display: flex;
+      align-items: center;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 550;
+    }
+
+    .profile-views svg {
+      width: 19px;
+      height: 19px;
+      margin-right: 5px;
+    }
+
+    .profile-views::after {
+      left: -2px;
+      transform: translateY(6px) scale(0.94);
+      transform-origin: 0 100%;
+    }
+
+    .profile-views:hover::after {
+      transform: translateY(0) scale(1);
+    }
+
+    .js .profile-card,
+    .js .audio-card,
+    .js .volume-control,
+    .js .profile-views {
+      opacity: 0.001;
+    }
+
+    .js .profile-card,
+    .js .audio-card {
+      margin-bottom: -100px;
+      pointer-events: none;
+      transition: opacity 1s ease, margin-bottom 0.6s ease;
+    }
+
+    .js.entered .profile-card,
+    .js.entered .audio-card {
+      margin-bottom: 0;
+      pointer-events: auto;
+      opacity: 1;
+    }
+
+    .js.entered .volume-control,
+    .js.entered .profile-views {
+      animation: fade-in 0.65s 0.1s ease forwards;
+    }
+
+    @keyframes fade-in {
+      to { opacity: 1; }
+    }
+
+    @media (max-width: 520px) {
+      .page-shell {
+        padding: 45px 12px 58px;
+      }
+
+      .profile-card {
+        padding: 30px 12px;
+      }
+
+      .bio {
+        font-size: 17px;
+        line-height: 1.22;
+      }
+
+      .presence-card {
+        min-width: 0;
+      }
+
+      .discord-avatar-shell,
+      .discord-avatar {
+        width: 64px;
+        height: 64px;
+      }
+
+      .discord-avatar-shell {
+        flex-basis: 64px;
+      }
+
+      .discord-decoration {
+        inset: -7px;
+        width: 78px;
+        height: 78px;
+      }
+
+      .discord-name {
+        font-size: 16px;
+      }
+
+      .activity-text {
+        font-size: 12.5px;
+      }
+
+      .activity-art img {
+        width: 60px;
+        height: 60px;
+      }
+
+      .guild-tag {
+        gap: 3px;
+      }
+
+      .audio-card {
+        padding: 12px;
+        gap: 10px;
+      }
+
+      .audio-cover {
+        width: 58px;
+        height: 58px;
+        min-width: 58px;
+      }
+
+      .audio-controls {
+        gap: 9px;
+      }
+
+      .audio-time {
+        min-width: 28px;
+        font-size: 12px;
+      }
+
+      .track-button svg {
+        width: 23px;
+        height: 23px;
+      }
+
+      .track-button.main svg {
+        width: 30px;
+        height: 30px;
+      }
+
+      .profile-views {
+        font-size: 12px;
+      }
+    }
+
+    @media (max-width: 370px) {
+      .discord-badges,
+      .guild-tag img,
+      .activity-art {
+        display: none !important;
+      }
+
+      .audio-cover {
+        width: 48px;
+        height: 48px;
+        min-width: 48px;
+      }
+
+      .audio-card {
+        padding: 10px;
+        gap: 8px;
+      }
+
+      .audio-controls {
+        gap: 5px;
+      }
+
+      .audio-time {
+        min-width: 23px;
+        font-size: 11px;
+      }
+
+      .audio-title {
+        font-size: 14px;
+      }
+
+      .progress-wrap {
+        gap: 4px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="base-color" aria-hidden="true"></div>
+  <div class="background" aria-hidden="true"></div>
+  <div class="tv-overlay" aria-hidden="true"></div>
+
+  <button class="enter-screen" id="enter-screen" type="button" aria-label="Enter Blake's profile">
+    <span class="enter-text">click to enter...</span>
+  </button>
+
+  <div class="volume-control" id="volume-control" role="group" aria-label="Volume control">
+    <button class="volume-toggle" id="volume-toggle" type="button" aria-label="Mute audio" aria-pressed="false">
+      <svg class="unmuted-icon" aria-hidden="true" viewBox="0 0 48 48">
+        <path fill="currentColor" d="M6 17.01h5.8S17 8 24 8v32c-7 0-12.2-9.16-12.2-9.16H6a2 2 0 0 1-2-2V19.01a2 2 0 0 1 2-2Zm26-1.8a12 12 0 0 1 0 17.58l-2.7-2.94a8 8 0 0 0 0-11.7L32 15.21Zm3-8.23A20 20 0 0 1 35 41.02l-2.08-3.41a16 16 0 0 0 0-27.22L35 6.98Z"/>
+      </svg>
+      <svg class="muted-icon" aria-hidden="true" viewBox="0 0 48 48">
+        <path fill="currentColor" d="M6 17h5.8S17 8 24 8v32c-7 0-12.2-9.16-12.2-9.16H6a2 2 0 0 1-2-2V19a2 2 0 0 1 2-2Zm25.4 2.17L35 22.77l3.6-3.6 2.83 2.83-3.6 3.6 3.6 3.6-2.83 2.83-3.6-3.6-3.6 3.6-2.83-2.83 3.6-3.6-3.6-3.6 2.83-2.83Z"/>
+      </svg>
+    </button>
+    <input class="range volume-range" id="volume-range" type="range" min="0" max="100" step="1" value="100" aria-label="Volume" style="--value: 100%">
+  </div>
+
+  <main class="page-shell" id="profile-page" tabindex="-1">
+    <div class="card-stack">
+      <section class="glass-card profile-card" aria-labelledby="profile-heading">
+        <div class="profile-information">
+          <div class="profile-avatar-wrap">
+            <img class="profile-avatar" id="profile-avatar" src="https://r2.guns.lol/1937612f-85ab-41cc-bc79-e77b7b8cfaf8.webp" alt="Blake's avatar">
+            <img class="profile-decoration" id="profile-decoration" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="" hidden>
+          </div>
+
+          <div class="identity">
+            <h1 class="sr-only" id="profile-heading">blaeeke</h1>
+            <span class="username-wrap" data-tooltip="UID 2,161,309">
+              <canvas id="username-canvas" role="img" aria-label="blaeeke"></canvas>
+            </span>
+            <p class="bio">hello, my name is blake. I enjoy gaming (fortnite, minecraft) and enjoy watching anime (jjk, dandandan, etc.) and im always up to talk!</p>
+            <span class="location" data-tooltip="Location">
+              <svg aria-hidden="true" viewBox="4 2 16 20"><path fill="currentColor" d="M12 12q.825 0 1.413-.587T14 10t-.587-1.412T12 8t-1.412.588T10 10t.588 1.413T12 12m0 10q-4.025-3.425-6.012-6.362T4 10.2q0-3.75 2.413-5.975T12 2t5.588 2.225T20 10.2q0 2.5-1.987 5.438T12 22"/></svg>
+              Australia
+            </span>
+          </div>
+
+          <div class="presence-wrap">
+            <div class="presence-card" id="presence-card" role="status" aria-live="polite" aria-label="Loading Discord presence">
+              <div class="presence-inner">
+                <div class="discord-avatar-shell">
+                  <img class="discord-avatar" id="discord-avatar" src="https://r2.guns.lol/1937612f-85ab-41cc-bc79-e77b7b8cfaf8.webp" alt="Discord avatar">
+                  <img class="discord-decoration" id="discord-decoration" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="" hidden>
+                  <span class="status-dot" id="status-dot" data-status="offline" aria-hidden="true"></span>
+                </div>
+
+                <div class="discord-activity">
+                  <div class="discord-user">
+                    <div class="discord-name-row">
+                      <span class="discord-name" id="discord-name">blakeperalta_</span>
+                      <span class="guild-tag" id="guild-tag" title="Discord server tag" hidden>
+                        <img id="guild-tag-icon" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="">
+                        <span id="guild-tag-text"></span>
+                      </span>
+                      <span class="discord-badges" id="discord-badges"></span>
+                    </div>
+                    <div class="activity-text" id="activity-primary">Loading Discord Presence...</div>
+                    <div class="activity-text activity-secondary" id="activity-secondary" hidden></div>
+                  </div>
+                  <span class="activity-art" id="activity-art" hidden>
+                    <img id="activity-art-image" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="">
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <nav class="socials" aria-label="Blake's social links">
+            <a class="social-link spotify" href="https://open.spotify.com/user/31gu5isjrj4qdslqijtzpzcupyqq" target="_blank" rel="nofollow ugc noopener noreferrer" aria-label="Spotify" data-tooltip="Spotify">
+              <svg aria-hidden="true" viewBox="2.02 2.02 19.98 19.98"><path fill="currentColor" d="M12.01 2.019c-5.495 0-9.991 4.496-9.991 9.991c0 5.494 4.496 9.99 9.991 9.99c5.494 0 9.99-4.496 9.99-9.99c0-5.495-4.446-9.991-9.99-9.991zm4.595 14.436c-.199.299-.549.4-.85.201c-2.349-1.45-5.296-1.75-8.793-.951c-.348.102-.648-.148-.748-.449c-.101-.35.149-.648.45-.749c3.795-.85 7.093-.499 9.69 1.1c.35.149.4.548.251.848zm1.2-2.747c-.251.349-.7.499-1.051.249c-2.697-1.646-6.792-2.148-9.939-1.148c-.398.101-.85-.1-.949-.498c-.101-.402.1-.852.499-.952c3.646-1.098 8.143-.548 11.239 1.351c.3.149.45.648.201.998zm.099-2.799c-3.197-1.897-8.542-2.097-11.59-1.146a.938.938 0 0 1-1.148-.6a.937.937 0 0 1 .599-1.151c3.547-1.049 9.392-.85 13.089 1.351c.449.249.599.849.349 1.298c-.25.35-.849.498-1.299.248z"/></svg>
+            </a>
+            <a class="social-link tiktok" href="https://tiktok.com/@blakeperalta?is_from_webapp=1&amp;sender_device=pc" target="_blank" rel="nofollow ugc noopener noreferrer" aria-label="TikTok" data-tooltip="TikTok">
+              <svg aria-hidden="true" viewBox="3.2 2 17.43 19.99"><path fill="currentColor" d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74a2.89 2.89 0 0 1 2.31-4.64a2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+            </a>
+            <a class="social-link roblox" href="https://roblox.com/users/566394747/profile" target="_blank" rel="nofollow ugc noopener noreferrer" aria-label="Roblox" data-tooltip="Roblox">
+              <svg aria-hidden="true" viewBox="0.16 0 23.68 24"><path fill="currentColor" d="M5.164 0L.16 18.928L18.836 24L23.84 5.072Zm8.747 15.354l-5.219-1.417l1.399-5.29l5.22 1.418l-1.4 5.29z"/></svg>
+            </a>
+            <a class="social-link youtube" href="https://youtube.com/@blaekee" target="_blank" rel="nofollow ugc noopener noreferrer" aria-label="YouTube" data-tooltip="YouTube">
+              <svg aria-hidden="true" viewBox="1.99 5 20.01 14.01"><path fill="currentColor" d="M21.593 7.203a2.506 2.506 0 0 0-1.762-1.766C18.265 5.007 12 5 12 5s-6.264-.007-7.831.404a2.56 2.56 0 0 0-1.766 1.778c-.413 1.566-.417 4.814-.417 4.814s-.004 3.264.406 4.814c.23.857.905 1.534 1.763 1.765c1.582.43 7.83.437 7.83.437s6.265.007 7.831-.403a2.515 2.515 0 0 0 1.767-1.763c.414-1.565.417-4.812.417-4.812s.02-3.265-.407-4.831zM9.996 15.005l.005-6l5.207 3.005l-5.212 2.995z"/></svg>
+            </a>
+            <a class="social-link namemc" href="https://namemc.com/profile/blaeke_.1" target="_blank" rel="nofollow ugc noopener noreferrer" aria-label="NameMC" data-tooltip="NameMC">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M0 0v24h24V0Zm4.8 4.8H16V8h3.2v11.2H16V8H8v11.2H4.8V8Z"/></svg>
+            </a>
+            <a class="social-link instagram" href="https://instagram.com/blaeke____" target="_blank" rel="nofollow ugc noopener noreferrer" aria-label="Instagram" data-tooltip="Instagram">
+              <svg aria-hidden="true" viewBox="3 2.98 18.01 18.04"><path fill="currentColor" d="M20.947 8.305a6.53 6.53 0 0 0-.419-2.216a4.61 4.61 0 0 0-2.633-2.633a6.606 6.606 0 0 0-2.186-.42c-.962-.043-1.267-.055-3.709-.055s-2.755 0-3.71.055a6.606 6.606 0 0 0-2.185.42a4.607 4.607 0 0 0-2.633 2.633a6.554 6.554 0 0 0-.419 2.185c-.043.963-.056 1.268-.056 3.71s0 2.754.056 3.71c.015.748.156 1.486.419 2.187a4.61 4.61 0 0 0 2.634 2.632a6.584 6.584 0 0 0 2.185.45c.963.043 1.268.056 3.71.056s2.755 0 3.71-.056a6.59 6.59 0 0 0 2.186-.419a4.615 4.615 0 0 0 2.633-2.633c.263-.7.404-1.438.419-2.187c.043-.962.056-1.267.056-3.71c-.002-2.442-.002-2.752-.058-3.709zm-8.953 8.297c-2.554 0-4.623-2.069-4.623-4.623s2.069-4.623 4.623-4.623a4.623 4.623 0 0 1 0 9.246zm4.807-8.339a1.077 1.077 0 0 1-1.078-1.078a1.077 1.077 0 1 1 2.155 0c0 .596-.482 1.078-1.077 1.078z"/><circle cx="11.994" cy="11.979" r="3.003" fill="currentColor"/></svg>
+            </a>
+          </nav>
+        </div>
+      </section>
+
+      <section class="glass-card audio-card" aria-label="Music player">
+        <img class="audio-cover" id="audio-cover" src="https://r2.guns.lol/d5cbfbff-4780-4502-81a4-812b44554247.webp" alt="">
+        <div class="audio-body">
+          <h2 class="audio-title" id="audio-title">&quot;SPECIALZ&quot; by King Gnu</h2>
+          <div class="audio-controls">
+            <div class="progress-wrap">
+              <span class="audio-time" id="current-time">0:00</span>
+              <input class="range" id="seek-range" type="range" min="0" max="1000" step="1" value="0" aria-label="Seek through track" aria-valuetext="0:00 of --:--" style="--value: 0%">
+              <span class="audio-time" id="duration">--:--</span>
+            </div>
+            <div class="track-buttons">
+              <button class="track-button" id="previous-track" type="button" aria-label="Previous track">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M6 5h2v14H6V5Zm3.5 7L18 5v14l-8.5-7Z"/></svg>
+              </button>
+              <button class="track-button main" id="play-pause" type="button" aria-label="Play audio">
+                <svg class="play-icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7L8 5Z"/></svg>
+                <svg class="pause-icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M7 5h4v14H7V5Zm6 0h4v14h-4V5Z"/></svg>
+              </button>
+              <button class="track-button" id="next-track" type="button" aria-label="Next track">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M16 5h2v14h-2V5ZM6 5l8.5 7L6 19V5Z"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <span class="profile-views" data-tooltip="Profile Views">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M12 9a3 3 0 0 0-3 3a3 3 0 0 0 3 3a3 3 0 0 0 3-3a3 3 0 0 0-3-3m0 8a5 5 0 0 1-5-5a5 5 0 0 1 5-5a5 5 0 0 1 5 5a5 5 0 0 1-5 5m0-12.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5"/></svg>
+      <span class="sr-only">Profile Views: </span>21
+    </span>
+  </main>
+
+  <audio id="profile-audio" preload="metadata" loop></audio>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const DISCORD_USER_ID = "604916296576139265";
+      const LANYARD_REST_URL = `https://api.lanyard.rest/v1/users/${DISCORD_USER_ID}`;
+      const LANYARD_SOCKET_URL = "wss://api.lanyard.rest/socket";
+      const FALLBACK_AVATAR = "https://r2.guns.lol/1937612f-85ab-41cc-bc79-e77b7b8cfaf8.webp";
+
+      const tracks = [
+        {
+          url: "https://r2.guns.lol/8d8126e6-f9f4-4a6a-8855-082622f83534.mp3",
+          title: "\"SPECIALZ\" by King Gnu",
+          cover: "https://r2.guns.lol/d5cbfbff-4780-4502-81a4-812b44554247.webp"
+        },
+        {
+          url: "https://r2.guns.lol/587330a2-6d77-4b0a-a22c-fee336e68a8f.mp3",
+          title: "Headlock - Imogen Heap",
+          cover: "https://r2.guns.lol/a96c9f27-2220-4032-b9d8-68d43c39a935.webp"
+        }
+      ];
+
+      const enterScreen = document.getElementById("enter-screen");
+      const profilePage = document.getElementById("profile-page");
+      const audio = document.getElementById("profile-audio");
+      const audioCover = document.getElementById("audio-cover");
+      const audioTitle = document.getElementById("audio-title");
+      const currentTime = document.getElementById("current-time");
+      const duration = document.getElementById("duration");
+      const seekRange = document.getElementById("seek-range");
+      const playPause = document.getElementById("play-pause");
+      const previousTrack = document.getElementById("previous-track");
+      const nextTrack = document.getElementById("next-track");
+      const volumeControl = document.getElementById("volume-control");
+      const volumeToggle = document.getElementById("volume-toggle");
+      const volumeRange = document.getElementById("volume-range");
+
+      let trackIndex = Math.floor(Math.random() * tracks.length);
+      let selectedVolume = 100;
+      let hasEntered = false;
+      let isSeeking = false;
+      let resumeAfterSeek = false;
+
+      const formatTime = (seconds) => {
+        if (!Number.isFinite(seconds)) return "--:--";
+        const minutes = Math.floor(seconds / 60);
+        const remainder = Math.floor(seconds % 60);
+        return `${minutes}:${remainder < 10 ? "0" : ""}${remainder}`;
+      };
+
+      const updateRangeFill = (range) => {
+        const min = Number(range.min) || 0;
+        const max = Number(range.max) || 100;
+        const value = Number(range.value) || 0;
+        const percentage = ((value - min) / Math.max(max - min, 1)) * 100;
+        range.style.setProperty("--value", `${percentage}%`);
+      };
+
+      const updatePlayState = () => {
+        const playing = !audio.paused;
+        playPause.classList.toggle("is-playing", playing);
+        playPause.setAttribute("aria-label", playing ? "Pause audio" : "Play audio");
+      };
+
+      const updateSeekAccessibility = () => {
+        const elapsed = Number.isFinite(audio.currentTime) ? audio.currentTime : 0;
+        const total = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 0;
+        seekRange.setAttribute("aria-valuemin", "0");
+        seekRange.setAttribute("aria-valuemax", String(Math.round(total)));
+        seekRange.setAttribute("aria-valuenow", String(Math.round(elapsed)));
+        seekRange.setAttribute("aria-valuetext", `${formatTime(elapsed)} of ${formatTime(total || Number.NaN)}`);
+      };
+
+      const seekTo = (seconds) => {
+        if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
+        audio.currentTime = Math.min(Math.max(seconds, 0), audio.duration);
+        currentTime.textContent = formatTime(audio.currentTime);
+        seekRange.value = String(Math.round((audio.currentTime / audio.duration) * 1000));
+        updateRangeFill(seekRange);
+        updateSeekAccessibility();
+      };
+
+      const setTrack = (index, shouldPlay = false) => {
+        trackIndex = (index + tracks.length) % tracks.length;
+        const track = tracks[trackIndex];
+        audio.pause();
+        audio.src = track.url;
+        audio.loop = true;
+        audio.volume = (Number(volumeRange.value) / 100) * 0.25;
+        audioCover.src = track.cover;
+        audioTitle.textContent = track.title;
+        currentTime.textContent = "0:00";
+        duration.textContent = "--:--";
+        seekRange.value = "0";
+        updateRangeFill(seekRange);
+        updateSeekAccessibility();
+        audio.load();
+        updatePlayState();
+
+        if (shouldPlay) {
+          const promise = audio.play();
+          if (promise && typeof promise.catch === "function") {
+            promise.catch(() => updatePlayState());
+          }
+        }
+      };
+
+      const applyVolume = () => {
+        const value = Number(volumeRange.value);
+        updateRangeFill(volumeRange);
+        audio.volume = (value / 100) * 0.25;
+        audio.muted = value === 0;
+        if (value > 0) selectedVolume = value;
+        volumeControl.classList.toggle("is-muted", audio.muted);
+        volumeToggle.setAttribute("aria-pressed", String(audio.muted));
+        volumeToggle.setAttribute("aria-label", audio.muted ? "Unmute audio" : "Mute audio");
+      };
+
+      enterScreen.addEventListener("click", () => {
+        if (hasEntered) return;
+        hasEntered = true;
+        document.documentElement.classList.add("entered");
+        enterScreen.classList.add("is-leaving");
+        profilePage.focus({ preventScroll: true });
+        enterScreen.setAttribute("aria-hidden", "true");
+        window.setTimeout(() => {
+          enterScreen.hidden = true;
+        }, 650);
+
+        const promise = audio.play();
+        if (promise && typeof promise.catch === "function") {
+          promise.catch(() => updatePlayState());
+        }
+      });
+
+      playPause.addEventListener("click", () => {
+        if (audio.paused) {
+          const promise = audio.play();
+          if (promise && typeof promise.catch === "function") {
+            promise.catch(() => updatePlayState());
+          }
+        } else {
+          audio.pause();
+        }
+      });
+
+      previousTrack.addEventListener("click", () => setTrack(trackIndex - 1, hasEntered));
+      nextTrack.addEventListener("click", () => setTrack(trackIndex + 1, hasEntered));
+
+      volumeToggle.addEventListener("click", () => {
+        if (audio.muted || Number(volumeRange.value) === 0) {
+          volumeRange.value = String(selectedVolume || 100);
+          audio.muted = false;
+          audio.volume = (Number(volumeRange.value) / 100) * 0.25;
+        } else {
+          audio.muted = true;
+        }
+        updateRangeFill(volumeRange);
+        volumeControl.classList.toggle("is-muted", audio.muted);
+        volumeToggle.setAttribute("aria-pressed", String(audio.muted));
+        volumeToggle.setAttribute("aria-label", audio.muted ? "Unmute audio" : "Mute audio");
+      });
+
+      volumeRange.addEventListener("input", applyVolume);
+
+      audio.addEventListener("play", updatePlayState);
+      audio.addEventListener("pause", updatePlayState);
+      audio.addEventListener("loadedmetadata", () => {
+        duration.textContent = formatTime(audio.duration);
+        updateSeekAccessibility();
+      });
+      audio.addEventListener("durationchange", () => {
+        duration.textContent = formatTime(audio.duration);
+        updateSeekAccessibility();
+      });
+      audio.addEventListener("timeupdate", () => {
+        currentTime.textContent = formatTime(audio.currentTime);
+        if (Number.isFinite(audio.duration) && audio.duration > 0) {
+          seekRange.value = String(Math.round((audio.currentTime / audio.duration) * 1000));
+          updateRangeFill(seekRange);
+        }
+        updateSeekAccessibility();
+      });
+      seekRange.addEventListener("input", () => {
+        updateRangeFill(seekRange);
+        if (Number.isFinite(audio.duration) && audio.duration > 0) {
+          seekTo((Number(seekRange.value) / 1000) * audio.duration);
+        }
+      });
+      const finishSeeking = () => {
+        if (!isSeeking) return;
+        isSeeking = false;
+        if (resumeAfterSeek) {
+          const promise = audio.play();
+          if (promise && typeof promise.catch === "function") promise.catch(updatePlayState);
+        }
+        resumeAfterSeek = false;
+      };
+
+      seekRange.addEventListener("pointerdown", (event) => {
+        isSeeking = true;
+        resumeAfterSeek = !audio.paused;
+        if (resumeAfterSeek) audio.pause();
+        try {
+          seekRange.setPointerCapture(event.pointerId);
+        } catch (_) {
+          // Some browsers apply implicit capture to range inputs.
+        }
+      });
+      seekRange.addEventListener("pointerup", finishSeeking);
+      seekRange.addEventListener("pointercancel", finishSeeking);
+      seekRange.addEventListener("keydown", (event) => {
+        const keys = ["ArrowLeft", "ArrowDown", "ArrowRight", "ArrowUp", "Home", "End"];
+        if (!keys.includes(event.key) || !Number.isFinite(audio.duration) || audio.duration <= 0) return;
+        event.preventDefault();
+
+        if (event.key === "Home") seekTo(0);
+        else if (event.key === "End") seekTo(audio.duration);
+        else if (event.key === "ArrowLeft" || event.key === "ArrowDown") seekTo(audio.currentTime - 5);
+        else seekTo(audio.currentTime + 5);
+      });
+
+      setTrack(trackIndex);
+      applyVolume();
+
+      const animateTitle = () => {
+        const fullTitle = "@blaeeke";
+        let length = fullTitle.length;
+        let direction = -1;
+        let pauseTicks = 3;
+
+        window.setInterval(() => {
+          if (pauseTicks > 0) {
+            pauseTicks -= 1;
+            return;
+          }
+
+          length += direction;
+          document.title = fullTitle.slice(0, Math.max(1, length));
+
+          if (length <= 1 || length >= fullTitle.length) {
+            direction *= -1;
+            pauseTicks = length >= fullTitle.length ? 3 : 1;
+          }
+        }, 380);
+      };
+
+      animateTitle();
+
+      const setupFuzzyUsername = async () => {
+        const canvas = document.getElementById("username-canvas");
+        const context = canvas.getContext("2d");
+        if (!context) return;
+
+        if (document.fonts && document.fonts.ready) {
+          try {
+            await document.fonts.ready;
+          } catch (_) {
+            // The fallback font still keeps the heading usable.
+          }
+        }
+
+        const text = "blaeeke";
+        const fontSize = 39.5;
+        const font = `600 ${fontSize}px Satoshi, Arial, sans-serif`;
+        const measure = document.createElement("canvas").getContext("2d");
+        measure.font = font;
+        const cssWidth = Math.ceil(measure.measureText(text).width + 18);
+        const cssHeight = 54;
+        const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+        const offscreen = document.createElement("canvas");
+
+        canvas.width = Math.ceil(cssWidth * pixelRatio);
+        canvas.height = Math.ceil(cssHeight * pixelRatio);
+        canvas.style.width = `${cssWidth}px`;
+        canvas.style.height = `${cssHeight}px`;
+        offscreen.width = canvas.width;
+        offscreen.height = canvas.height;
+
+        const offscreenContext = offscreen.getContext("2d");
+        offscreenContext.scale(pixelRatio, pixelRatio);
+        offscreenContext.font = font;
+        offscreenContext.textBaseline = "alphabetic";
+        offscreenContext.fillStyle = "#fff";
+        offscreenContext.fillText(text, 9, 42);
+
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        let fuzzyFrame = 0;
+
+        const draw = () => {
+          context.clearRect(0, 0, canvas.width, canvas.height);
+
+          if (reduceMotion) {
+            context.drawImage(offscreen, 0, 0);
+            return;
+          }
+
+          for (let row = 0; row < canvas.height; row += Math.max(1, Math.round(pixelRatio))) {
+            const rowHeight = Math.max(1, Math.round(pixelRatio));
+            const offset = (Math.random() - 0.5) * 4.5 * pixelRatio;
+            context.drawImage(offscreen, 0, row, canvas.width, rowHeight, offset, row, canvas.width, rowHeight);
+          }
+
+          fuzzyFrame = window.requestAnimationFrame(draw);
+        };
+
+        draw();
+        window.addEventListener("pagehide", () => window.cancelAnimationFrame(fuzzyFrame));
+        window.addEventListener("pageshow", (event) => {
+          if (event.persisted && !reduceMotion) draw();
+        });
+      };
+
+      setupFuzzyUsername();
+
+      const presenceCard = document.getElementById("presence-card");
+      const discordAvatar = document.getElementById("discord-avatar");
+      const profileAvatar = document.getElementById("profile-avatar");
+      const discordDecoration = document.getElementById("discord-decoration");
+      const profileDecoration = document.getElementById("profile-decoration");
+      const statusDot = document.getElementById("status-dot");
+      const discordName = document.getElementById("discord-name");
+      const guildTag = document.getElementById("guild-tag");
+      const guildTagIcon = document.getElementById("guild-tag-icon");
+      const guildTagText = document.getElementById("guild-tag-text");
+      const discordBadges = document.getElementById("discord-badges");
+      const activityPrimary = document.getElementById("activity-primary");
+      const activitySecondary = document.getElementById("activity-secondary");
+      const activityArt = document.getElementById("activity-art");
+      const activityArtImage = document.getElementById("activity-art-image");
+
+      const badgeDefinitions = [
+        { flag: 1, label: "Discord Staff", url: "https://cdn.discordapp.com/badge-icons/5e74e9b61934fc1f67c65515d1f7e60d.png" },
+        { flag: 2, label: "Partnered Server Owner", url: "https://cdn.discordapp.com/badge-icons/3f9748e53446a137a052f3454e2de41e.png" },
+        { flag: 4, label: "HypeSquad Events Member", url: "https://cdn.discordapp.com/badge-icons/bf01d1073931f921909045f3a39fd264.png" },
+        { flag: 8, label: "Bug Hunter Level 1", url: "https://cdn.discordapp.com/badge-icons/2717692c7dca7289b35297368a940dd0.png" },
+        { flag: 64, label: "HypeSquad Bravery", url: "https://cdn.discordapp.com/badge-icons/8a88d63823d8a71cd5e390baa45efa02.png" },
+        { flag: 128, label: "HypeSquad Brilliance", url: "https://cdn.discordapp.com/badge-icons/011940fd013da3f7fb926e4a1cd2e618.png" },
+        { flag: 256, label: "HypeSquad Balance", url: "https://cdn.discordapp.com/badge-icons/3aa41de486fa12454c3761e8e223442e.png" },
+        { flag: 512, label: "Early Supporter", url: "https://cdn.discordapp.com/badge-icons/7060786766c9c840eb3019e725d2b358.png" },
+        { flag: 16384, label: "Bug Hunter Level 2", url: "https://cdn.discordapp.com/badge-icons/848f79194d4be5ff5f81505cbd0ce1e6.png" },
+        { flag: 131072, label: "Early Verified Bot Developer", url: "https://cdn.discordapp.com/badge-icons/6df5892e0f35b051f8b61eace34f4967.png" },
+        { flag: 262144, label: "Moderator Programs Alumni", url: "https://cdn.discordapp.com/badge-icons/fee1624003e2fee35cb398e125dc479b.png" },
+        { flag: 4194304, label: "Active Developer", url: "https://cdn.discordapp.com/badge-icons/6bdc42827a38498929a4920da12695d9.png" }
+      ];
+
+      let latestPresence = null;
+      let activityIndex = 0;
+      let activityRotationTimer = 0;
+      let socket = null;
+      let heartbeatTimer = 0;
+      let reconnectTimer = 0;
+      let fallbackPollTimer = 0;
+      let reconnectAttempt = 0;
+      let lastWebsocketUpdate = 0;
+      let destroyed = false;
+
+      const validPresence = (data) => Boolean(
+        data &&
+        data.discord_user &&
+        String(data.discord_user.id) === DISCORD_USER_ID &&
+        typeof data.discord_status === "string"
+      );
+
+      const discordAvatarUrl = (user) => {
+        if (!user || !user.avatar) return FALLBACK_AVATAR;
+        const extension = user.avatar.startsWith("a_") ? "gif" : "webp";
+        return `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.${extension}?size=256`;
+      };
+
+      const decorationUrl = (user) => {
+        const asset = user && user.avatar_decoration_data && user.avatar_decoration_data.asset;
+        return asset ? `https://cdn.discordapp.com/avatar-decoration-presets/${asset}.png?size=240&passthrough=true` : "";
+      };
+
+      const resolveActivityImage = (activity, presence) => {
+        if (!activity) return "";
+        if (activity.name === "Spotify" && presence.spotify && presence.spotify.album_art_url) {
+          return presence.spotify.album_art_url;
+        }
+
+        const asset = activity.assets && activity.assets.large_image;
+        if (!asset) return "";
+        if (/^https?:\/\//i.test(asset)) return asset;
+        if (asset.startsWith("mp:")) return `https://media.discordapp.net/${asset.slice(3)}`;
+        if (activity.application_id) {
+          return `https://cdn.discordapp.com/app-assets/${activity.application_id}/${asset}.png`;
+        }
+        return "";
+      };
+
+      const renderBadges = (flags) => {
+        discordBadges.replaceChildren();
+        const numericFlags = Number(flags) || 0;
+
+        badgeDefinitions.forEach((badge) => {
+          if ((numericFlags & badge.flag) !== badge.flag) return;
+          const wrapper = document.createElement("span");
+          const image = document.createElement("img");
+          wrapper.className = "discord-badge";
+          wrapper.title = badge.label;
+          image.src = badge.url;
+          image.alt = badge.label;
+          wrapper.appendChild(image);
+          discordBadges.appendChild(wrapper);
+        });
+      };
+
+      const resetActivityText = () => {
+        activityPrimary.replaceChildren();
+        activitySecondary.textContent = "";
+        activitySecondary.hidden = true;
+        activityArt.hidden = true;
+        activityArtImage.removeAttribute("src");
+        activityArtImage.alt = "";
+      };
+
+      const addCustomEmoji = (activity) => {
+        if (!activity || !activity.emoji) return;
+        if (activity.emoji.id) {
+          const emoji = document.createElement("img");
+          const extension = activity.emoji.animated ? "gif" : "webp";
+          emoji.className = "custom-emoji";
+          emoji.src = `https://cdn.discordapp.com/emojis/${activity.emoji.id}.${extension}?size=32`;
+          emoji.alt = activity.emoji.name || "";
+          activityPrimary.appendChild(emoji);
+        } else if (activity.emoji.name) {
+          activityPrimary.append(document.createTextNode(`${activity.emoji.name} `));
+        }
+      };
+
+      const renderActivity = (presence) => {
+        resetActivityText();
+        const activities = Array.isArray(presence.activities) ? presence.activities : [];
+
+        if (activities.length === 0) {
+          activityPrimary.textContent = presence.discord_status === "offline" ? "offline" : "currently doing nothing";
+          return;
+        }
+
+        activityIndex %= activities.length;
+        const activity = activities[activityIndex];
+        const labels = { 0: "Playing", 1: "Streaming", 2: "Listening to", 3: "Watching", 5: "Competing" };
+
+        if (activity.type === 4) {
+          addCustomEmoji(activity);
+          activityPrimary.append(document.createTextNode(activity.state || "Custom Status"));
+        } else if (activity.name === "Spotify") {
+          const strong = document.createElement("strong");
+          strong.textContent = "Listening to";
+          activityPrimary.append(strong, document.createTextNode(` ${activity.details || "Spotify"}`));
+          if (activity.state) {
+            activitySecondary.textContent = `by ${String(activity.state).replace(/;/g, ",")}`;
+            activitySecondary.hidden = false;
+          }
+        } else {
+          const label = labels[activity.type] || "Using";
+          const strong = document.createElement("strong");
+          strong.textContent = label;
+          activityPrimary.append(strong, document.createTextNode(` ${activity.name || "Discord"}`));
+          const details = activity.details || activity.state || "";
+          if (details) {
+            activitySecondary.textContent = details;
+            activitySecondary.hidden = false;
+          }
+        }
+
+        const imageUrl = resolveActivityImage(activity, presence);
+        if (imageUrl) {
+          activityArtImage.src = imageUrl;
+          activityArtImage.alt = activity.name ? `${activity.name} activity` : "Discord activity";
+          activityArt.hidden = false;
+        }
+      };
+
+      const configureActivityRotation = (presence) => {
+        window.clearInterval(activityRotationTimer);
+        const activities = Array.isArray(presence.activities) ? presence.activities : [];
+        if (activities.length <= 1) return;
+
+        activityRotationTimer = window.setInterval(() => {
+          activityIndex = (activityIndex + 1) % activities.length;
+          renderActivity(presence);
+        }, 15000);
+      };
+
+      const renderPresence = (presence, source) => {
+        if (!validPresence(presence)) return;
+        latestPresence = presence;
+        presenceCard.classList.remove("is-stale");
+        presenceCard.removeAttribute("title");
+        presenceCard.dataset.source = source;
+
+        const user = presence.discord_user;
+        const status = ["online", "idle", "dnd", "offline"].includes(presence.discord_status)
+          ? presence.discord_status
+          : "offline";
+        const displayName = user.global_name || user.display_name || user.username || "Discord user";
+        const avatarUrl = discordAvatarUrl(user);
+        const avatarDecoration = decorationUrl(user);
+
+        discordName.textContent = displayName;
+        discordAvatar.src = avatarUrl;
+        profileAvatar.src = avatarUrl;
+        statusDot.dataset.status = status;
+        presenceCard.setAttribute("aria-label", `${displayName} is ${status} on Discord`);
+
+        if (avatarDecoration) {
+          discordDecoration.src = avatarDecoration;
+          profileDecoration.src = avatarDecoration;
+          discordDecoration.hidden = false;
+          profileDecoration.hidden = false;
+        } else {
+          discordDecoration.hidden = true;
+          profileDecoration.hidden = true;
+        }
+
+        const primaryGuild = user.primary_guild;
+        if (primaryGuild && primaryGuild.identity_enabled && primaryGuild.tag) {
+          guildTagText.textContent = primaryGuild.tag;
+          guildTag.title = `${primaryGuild.tag} Discord server tag`;
+          if (primaryGuild.identity_guild_id && primaryGuild.badge) {
+            guildTagIcon.src = `https://cdn.discordapp.com/clan-badges/${primaryGuild.identity_guild_id}/${primaryGuild.badge}.png?size=32`;
+            guildTagIcon.hidden = false;
+          } else {
+            guildTagIcon.hidden = true;
+          }
+          guildTag.hidden = false;
+        } else {
+          guildTag.hidden = true;
+        }
+
+        renderBadges(user.public_flags);
+        activityIndex = 0;
+        renderActivity(presence);
+        configureActivityRotation(presence);
+      };
+
+      const showPresenceUnavailable = () => {
+        if (latestPresence) {
+          presenceCard.classList.add("is-stale");
+          presenceCard.title = "Live Discord updates are reconnecting";
+          return;
+        }
+
+        resetActivityText();
+        discordName.textContent = "Discord unavailable";
+        activityPrimary.textContent = "Unable to load live presence";
+        statusDot.dataset.status = "offline";
+        presenceCard.setAttribute("aria-label", "Discord presence is unavailable");
+      };
+
+      const fetchPresence = async () => {
+        const requestStartedAt = Date.now();
+        const controller = new AbortController();
+        const timeout = window.setTimeout(() => controller.abort(), 8000);
+
+        try {
+          const response = await fetch(LANYARD_REST_URL, {
+            cache: "no-store",
+            signal: controller.signal
+          });
+          if (!response.ok) throw new Error(`Lanyard returned ${response.status}`);
+          const payload = await response.json();
+          if (!payload.success || !validPresence(payload.data)) throw new Error("Invalid Lanyard response");
+          if (lastWebsocketUpdate > requestStartedAt) return;
+          renderPresence(payload.data, "rest");
+        } catch (_) {
+          if (lastWebsocketUpdate <= requestStartedAt) showPresenceUnavailable();
+        } finally {
+          window.clearTimeout(timeout);
+        }
+      };
+
+      const startFallbackPolling = () => {
+        if (fallbackPollTimer || destroyed) return;
+        fallbackPollTimer = window.setInterval(fetchPresence, 60000);
+      };
+
+      const stopFallbackPolling = () => {
+        window.clearInterval(fallbackPollTimer);
+        fallbackPollTimer = 0;
+      };
+
+      const clearHeartbeat = () => {
+        window.clearInterval(heartbeatTimer);
+        heartbeatTimer = 0;
+      };
+
+      const scheduleReconnect = () => {
+        if (destroyed || reconnectTimer) return;
+        const baseDelay = Math.min(30000, 1000 * (2 ** reconnectAttempt));
+        const delay = Math.round(baseDelay * (0.75 + Math.random() * 0.5));
+        reconnectAttempt += 1;
+        reconnectTimer = window.setTimeout(() => {
+          reconnectTimer = 0;
+          connectLanyard();
+        }, delay);
+      };
+
+      const connectLanyard = () => {
+        if (destroyed || !("WebSocket" in window)) {
+          startFallbackPolling();
+          return;
+        }
+        if (socket && (socket.readyState === WebSocket.OPEN || socket.readyState === WebSocket.CONNECTING)) return;
+
+        let activeSocket;
+        try {
+          activeSocket = new WebSocket(LANYARD_SOCKET_URL);
+          socket = activeSocket;
+        } catch (_) {
+          startFallbackPolling();
+          scheduleReconnect();
+          return;
+        }
+
+        activeSocket.addEventListener("message", (event) => {
+          if (socket !== activeSocket) return;
+          let message;
+          try {
+            message = JSON.parse(event.data);
+          } catch (_) {
+            return;
+          }
+
+          if (message.op === 1 && message.d && Number(message.d.heartbeat_interval) > 0) {
+            clearHeartbeat();
+            activeSocket.send(JSON.stringify({ op: 2, d: { subscribe_to_id: DISCORD_USER_ID } }));
+            activeSocket.send(JSON.stringify({ op: 3 }));
+            heartbeatTimer = window.setInterval(() => {
+              if (socket === activeSocket && activeSocket.readyState === WebSocket.OPEN) {
+                activeSocket.send(JSON.stringify({ op: 3 }));
+              }
+            }, Number(message.d.heartbeat_interval));
+            return;
+          }
+
+          if (message.op === 0 && (message.t === "INIT_STATE" || message.t === "PRESENCE_UPDATE")) {
+            if (!validPresence(message.d)) {
+              showPresenceUnavailable();
+              return;
+            }
+            lastWebsocketUpdate = Date.now();
+            reconnectAttempt = 0;
+            stopFallbackPolling();
+            renderPresence(message.d, "socket");
+          }
+        });
+
+        activeSocket.addEventListener("close", () => {
+          if (socket !== activeSocket) return;
+          clearHeartbeat();
+          socket = null;
+          if (destroyed) return;
+          showPresenceUnavailable();
+          startFallbackPolling();
+          fetchPresence();
+          scheduleReconnect();
+        });
+
+        activeSocket.addEventListener("error", () => {
+          if (activeSocket.readyState !== WebSocket.CLOSED) activeSocket.close();
+        });
+      };
+
+      discordAvatar.addEventListener("error", () => {
+        discordAvatar.src = FALLBACK_AVATAR;
+      });
+      profileAvatar.addEventListener("error", () => {
+        profileAvatar.src = FALLBACK_AVATAR;
+      });
+      activityArtImage.addEventListener("error", () => {
+        activityArt.hidden = true;
+      });
+      guildTagIcon.addEventListener("error", () => {
+        guildTagIcon.hidden = true;
+      });
+
+      fetchPresence();
+      connectLanyard();
+
+      window.addEventListener("pagehide", () => {
+        destroyed = true;
+        clearHeartbeat();
+        stopFallbackPolling();
+        window.clearTimeout(reconnectTimer);
+        reconnectTimer = 0;
+        window.clearInterval(activityRotationTimer);
+        if (socket && socket.readyState < WebSocket.CLOSING) socket.close(1000, "Page closed");
+      });
+
+      window.addEventListener("pageshow", (event) => {
+        if (!event.persisted) return;
+        destroyed = false;
+        fetchPresence();
+        connectLanyard();
+      });
+    })();
+  </script>
+</body>
+</html>
