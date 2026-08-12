@@ -1868,6 +1868,136 @@
         connectLanyard();
       });
     })();
+    /* ===== CORNER PROFILE LAYOUT ===== */
+
+.profile-layout {
+  display: grid;
+  width: 100%;
+  max-width: 1100px;
+  grid-template-columns: minmax(200px, 1fr) minmax(380px, 40rem) minmax(200px, 1fr);
+  grid-template-rows: auto auto auto;
+  grid-template-areas:
+    "games   profile movies"
+    "shows   profile socials"
+    "audio   audio   audio";
+  gap: 15px;
+  align-items: center;
+}
+
+.profile-center {
+  grid-area: profile;
+  width: 100%;
+  min-width: 0;
+}
+
+.corner-card {
+  width: 100%;
+  padding: 22px;
+  border-radius: var(--radius);
+  border: 0;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.15);
+}
+
+.corner-card h2 {
+  margin: 0 0 12px;
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 650;
+}
+
+.corner-card p {
+  margin: 5px 0;
+  color: var(--text-soft);
+  font-size: 14px;
+  font-weight: 450;
+  line-height: 1.35;
+}
+
+.corner-card p:first-of-type {
+  margin-top: 0;
+}
+
+.games-card {
+  grid-area: games;
+}
+
+.movies-card {
+  grid-area: movies;
+}
+
+.shows-card {
+  grid-area: shows;
+}
+
+.discord-social-card {
+  grid-area: socials;
+}
+
+/* Put the Discord presence inside its own box */
+.discord-social-card .presence-wrap {
+  margin: 0;
+}
+
+.discord-social-card .presence-card {
+  width: 100%;
+  min-width: 0;
+  margin-top: 0;
+}
+
+/* Social icons inside their own box */
+.discord-social-card .socials {
+  margin: 18px 0 0;
+  padding: 0;
+}
+
+.discord-social-card .social-link svg {
+  width: 30px;
+  height: 30px;
+}
+
+/* Audio stays underneath everything */
+.profile-audio-wrap {
+  grid-area: audio;
+  width: 100%;
+}
+
+/* Make the central profile fit properly */
+.profile-center .card-stack {
+  max-width: none;
+}
+
+/* Mobile layout */
+@media (max-width: 950px) {
+  .profile-layout {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "profile profile"
+      "games movies"
+      "shows socials"
+      "audio audio";
+    max-width: 650px;
+  }
+}
+
+@media (max-width: 520px) {
+  .profile-layout {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "profile"
+      "games"
+      "movies"
+      "shows"
+      "socials"
+      "audio";
+  }
+
+  .corner-card {
+    padding: 18px;
+  }
+}
   </script>
 </body>
 </html>
